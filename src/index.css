@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply text-slate-800 antialiased;
+    background-color: #f4f6fb;
+    background-image:
+      radial-gradient(1100px 420px at 12% -8%, rgba(99, 102, 241, 0.08), transparent 55%),
+      radial-gradient(900px 400px at 92% 0%, rgba(16, 185, 129, 0.06), transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 active:translate-y-px;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-500;
+    box-shadow: 0 10px 20px -10px rgba(79, 70, 229, 0.55);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 14px 26px -10px rgba(79, 70, 229, 0.6);
+  }
+  .btn-secondary {
+    @apply btn bg-white text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 hover:ring-slate-400 focus:ring-brand-500;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+    box-shadow: 0 10px 20px -10px rgba(220, 38, 38, 0.5);
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:ring-slate-400;
+  }
+  .input {
+    @apply block w-full rounded-xl border-0 px-3.5 py-2.5 text-sm text-slate-900 ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-brand-500 focus:outline-none transition-shadow;
+    background-color: #fff;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+  .card {
+    @apply rounded-2xl bg-white ring-1 ring-slate-200/70;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -16px rgba(15, 23, 42, 0.16);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card-hover:hover {
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 22px 40px -18px rgba(79, 70, 229, 0.3);
+    transform: translateY(-2px);
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .leaflet-container {
+    @apply h-full w-full;
+    z-index: 0;
+  }
+}
