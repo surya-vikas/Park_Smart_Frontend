@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import { io } from 'socket.io-client';
+import { SOCKET_URL } from '../config';
 
 const RealtimeContext = createContext(null);
 
@@ -9,7 +10,7 @@ export const RealtimeProvider = ({ children }) => {
   const socketRef = useRef(null);
 
   useEffect(() => {
-    const socket = io({
+    const socket = io(SOCKET_URL, {
       transports: ['websocket'],
       reconnectionAttempts: 5,
     });
